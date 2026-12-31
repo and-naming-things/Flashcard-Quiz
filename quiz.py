@@ -11,10 +11,14 @@ def get_user_ans(question:str, question_data:dict) -> str:
     ans = None
     while ans == None:
         try:
-            ans = question_data["answers"][chars.index(input("Answer: ").upper())]
-        except KeyboardInterrupt:
-            raise KeyboardInterrupt
-        except:
+            user_in = input("Answer: ")
+            # Detect if the user's answer is blank
+            if user_in != "":
+                ans = question_data["answers"][chars.index(user_in.upper())]
+            else:
+                ans = ""
+
+        except (ValueError, IndexError):
             print("Invalid answer, please try again")
 
     return ans
@@ -23,6 +27,8 @@ def get_user_ans(question:str, question_data:dict) -> str:
 def detect_correctness(user_ans, ans):
     if user_ans == ans:
         print("Correct!")
+    elif user_ans == "":
+        print("Question Skipped")
     else:
         print(f"Incorrect, the correct answer was: {ans}")
 
