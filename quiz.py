@@ -7,7 +7,17 @@ def get_user_ans(question:str, question_data:dict) -> str:
     for index, ans in enumerate(question_data["answers"]):
         print(f"{chars[index]}) {ans}")
 
-    return question_data["answers"][chars.index(input("Answer: ").upper())]
+    # Error Handling, Only accepts a valid answer
+    ans = None
+    while ans == None:
+        try:
+            ans = question_data["answers"][chars.index(input("Answer: ").upper())]
+        except KeyboardInterrupt:
+            raise KeyboardInterrupt
+        except:
+            print("Invalid answer, please try again")
+
+    return ans
 
 # Determines if the answer is correct or not
 def detect_correctness(user_ans, ans):
