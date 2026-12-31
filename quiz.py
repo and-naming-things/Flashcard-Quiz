@@ -1,9 +1,10 @@
 import random
+import json
 from string import ascii_uppercase as chars
 
 # Asks the question, and gets the User's answer
 def get_user_ans(question:str, question_data:dict) -> str:
-    print(question+"\n")
+    print("\n"+question+"\n")
     for index, ans in enumerate(question_data["answers"]):
         print(f"{chars[index]}) {ans}")
 
@@ -27,10 +28,13 @@ def get_user_ans(question:str, question_data:dict) -> str:
 def detect_correctness(user_ans, ans):
     if user_ans == ans:
         print("Correct!")
+        return 1
     elif user_ans == "":
         print("Question Skipped")
+        return 0.5
     else:
         print(f"Incorrect, the correct answer was: {ans}")
+        return 0
 
 # Set of flashcards
 class FlashcardQuiz:
@@ -45,43 +49,35 @@ class FlashcardQuiz:
         question_data = self.data[question]
         answer = question_data["answers"][question_data["ans"]]
 
-        detect_correctness(get_user_ans(question, question_data), answer)
+        return detect_correctness(get_user_ans(question, question_data), answer)
+
+    # Plays a selected question
+    def play_question(self, question):
+        question_data = self.data[question]
+        answer = question_data["answers"][question_data["ans"]]
+
+        return detect_correctness(get_user_ans(question, question_data), answer)
+
+    # Play round of questions
+    def play_round(self):
+        # Shuffle Questions
+        shuffled_questions = self.questions
+        random.shuffle(shuffled_questions)
+
+        score = 0
+        for question in shuffled_questions:
+            score += self.play_question(question)
+
+        print(f"Final Score: {score}/{len(self.questions)}")
 
 
 
-# Temp data, will be replaced later
-load_data = {
-    "What is 1+1": {
-        "ans": 0,
-        "answers": [
-            "2",
-            "11",
-            "12",
-            "1"
-        ]
-    },
-    "What is 5 x 6": {
-        "ans": 2,
-        "answers": [
-            "25",
-            "35",
-            "30",
-            "56"
-        ]
-    },
-    "What is the capital of France": {
-        "ans": 1,
-        "answers": [
-            "London",
-            "Paris",
-            "Berlin",
-            "Madrid"
-        ]
-    }
-}
+# Loads JSON Data from questions.json
+with open("questions.json", "r") as f:
+    load_data = json.load(f)
 
 # Creates the Flashcard Quiz, and adds data
 quiz = FlashcardQuiz(load_data)
 
 # Generates a random question
-quiz.random_question()
+quiz.play_round()

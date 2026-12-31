@@ -1,0 +1,29 @@
+{
+    "What is 1+1": {
+        "ans": 0,
+        "answers": [
+            "2",
+            "11",
+            "12",
+            "1"
+        ]
+    },
+    "What is 5 x 6": {
+        "ans": 2,
+        "answers": [
+            "25",
+            "35",
+            "30",
+            "56"
+        ]
+    },
+    "What is the capital of France": {
+        "ans": 1,
+        "answers": [
+            "London",
+            "Paris",
+            "Berlin",
+            "Madrid"
+        ]
+    }
+}
